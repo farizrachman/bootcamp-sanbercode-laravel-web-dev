@@ -1,0 +1,84 @@
+body {
+  margin: 0;
+  background-image: url("../img/pattern.jpg");
+
+  font-family: "Open Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: <weight>;
+  font-style: normal;
+  font-variation-settings: "wdth" 100;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  background-color: #fff;
+  position: fixed;
+  align-items: center;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 70px;
+  /* width: 100% */
+}
+
+li a {
+  text-decoration: none;
+}
+
+li a:hover {
+  color: grey;
+  /* background-color: blueviolet; */
+}
+
+li {
+  display: inline;
+  margin-right: 15px;
+}
+
+main {
+  background-color: white;
+  margin: 100px 200px 30px;
+  /* border: 1px solid black; */
+  /* box-shadow: 5px 10px #888888; */
+  border-radius: 5px;
+  /* padding: 10px; */
+}
+
+#article-list {
+  /* border-bottom: 1px solid black; */
+  margin-top: 10px;
+  /* padding-left: 30px; */
+  padding-left: 15px;
+  padding-right: 15px;
+  padding-bottom: 30px;
+}
+
+article {
+  border-bottom: 1px solid black;
+}
+
+article a {
+  text-decoration: none;
+}
+
+h1 {
+  padding-top: 15px;
+  text-align: center;
+  /* border-bottom: 1px solid gray; */
+}
+
+footer {
+  background-color: black;
+  text-align: center;
+  color: white;
+  /* padding: 5px 30px 20px; */
+  padding: 15px;
+  bottom: 0;
+  height: 25px;
+}
+
+/* footer p {
+  text-align: center;
+  color: white;
+} */

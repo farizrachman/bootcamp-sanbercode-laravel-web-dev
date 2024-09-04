@@ -1,13 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
+@extends('layouts.master')
+@section('judul')
+    Register
+@endsection
 
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sign Up Form - SanberBook</title>
-</head>
-
-<body>
+@section('content')
     <form action="/welcome" method="POST">
         @csrf
         <h1>Buat Account Baru</h1>
@@ -38,6 +34,4 @@
         <textarea name="bio" rows="10" cols="30"></textarea><br />
         <input type="submit" name="submit" value="Sign Up">
     </form>
-</body>
-
-</html>
+@endsection

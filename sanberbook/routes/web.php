@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CategoryController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -14,18 +15,9 @@ use App\Http\Controllers\AuthController;
 |
 */
 
-// Route::get('/', function () {
-//     return view('welcome');
-// });
-
-// Route::get('/user/{id}', [HomeController::class, 'home']);
 Route::get('/', [HomeController::class, 'home']);
 Route::get('/register', [AuthController::class, 'register']);
 Route::post('/welcome', [AuthController::class, 'welcome']);
-
-// Route::get('/master', function(){
-//     return view('layouts.master');
-// });
 
 Route::get('/table', function(){
     return view('page.table');
@@ -34,3 +26,20 @@ Route::get('/table', function(){
 Route::get('/data-tables', function(){
     return view('page.data-tables');
 });
+
+
+// CRUD
+// create data
+Route::get('/category/create', [CategoryController::class, 'create']);
+Route::post('/category', [CategoryController::class, 'store']);
+
+// read data
+Route::get('/category', [CategoryController::class, 'index']);
+
+// update data
+Route::get('/category/{id}', [CategoryController::class, 'show']);
+Route::get('/category/{id}/edit', [CategoryController::class, 'edit']);
+Route::put('/category/{id}', [CategoryController::class, 'update']);
+
+// // delete data
+Route::delete('/category/{id}', [CategoryController::class, 'destroy']);

@@ -21,7 +21,7 @@
     <a class="btn btn-success btn-sm" href="/category/create">
         <i class="fas fa-plus">
         </i>
-        Create
+        Add Category
     </a><br><br>
     {{-- {{dd($categories)}} --}}
     <table id="category" class="table table-bordered table-striped">

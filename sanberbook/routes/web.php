@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\BooksController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -28,7 +29,7 @@ Route::get('/data-tables', function(){
 });
 
 
-// CRUD
+// CRUD Categories
 // create data
 Route::get('/category/create', [CategoryController::class, 'create']);
 Route::post('/category', [CategoryController::class, 'store']);
@@ -43,3 +44,6 @@ Route::put('/category/{id}', [CategoryController::class, 'update']);
 
 // // delete data
 Route::delete('/category/{id}', [CategoryController::class, 'destroy']);
+
+// CRUD Books
+Route::resource('/books', BooksController::class);

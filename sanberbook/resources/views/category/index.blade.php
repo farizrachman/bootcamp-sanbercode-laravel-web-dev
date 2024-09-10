@@ -63,7 +63,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td>Tidak Ada Data</td>
+                    <td>Belom Ada Kategori</td>
                 </tr>
             @endforelse
         </tbody>

@@ -9,6 +9,13 @@ use File;
 
 class BooksController extends Controller
 {
+
+    public function __construct()
+    {
+        // middleware berdasarkan auth dan expect untuk function pengecualian
+        $this->middleware('auth')->except(['index', 'show']);
+    }
+
     /**
      * Display a listing of the resource.
      */

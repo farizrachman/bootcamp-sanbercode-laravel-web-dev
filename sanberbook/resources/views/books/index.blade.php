@@ -4,11 +4,13 @@
 @endsection
 
 @section('content')
-    <a class="btn btn-success btn-sm" href="/books/create">
-        <i class="fas fa-plus">
-        </i>
-        Add Books
-    </a><br><br>
+    @auth
+        <a class="btn btn-success btn-sm" href="/books/create">
+            <i class="fas fa-plus">
+            </i>
+            Add Books
+        </a><br><br>
+    @endauth
 
     <div class="row">
         @forelse ($books as $item)
@@ -21,17 +23,19 @@
                             {{ Str::limit($item->summary, 100) }}
                         </p>
                         <a href="/books/{{ $item->id }}" class="btn btn-primary btn-block">Read more</a>
-                        <div class="row mt-2">
-                            <div class="col">
-                                <a href="/books/{{ $item->id }}/edit" class="btn btn-warning btn-block">Edit</a>
+                        @auth
+                            <div class="row mt-2">
+                                <div class="col">
+                                    <a href="/books/{{ $item->id }}/edit" class="btn btn-warning btn-block">Edit</a>
+                                </div>
+                                <div class="col">
+                                    <form action="/books/{{ $item->id }}" method="POST">
+                                        @csrf
+                                        @method('Delete')
+                                        <input type="submit" value="Delete" name="delete" class="btn btn-danger btn-block">
+                                </div>
                             </div>
-                            <div class="col">
-                                <form action="/books/{{ $item->id }}" method="POST">
-                                    @csrf
-                                    @method("Delete")
-                                    <input type="submit" value="Delete" name="delete" class="btn btn-danger btn-block">
-                            </div>
-                        </div>
+                        @endauth
                     </div>
                 </div>
             </div>

@@ -4,14 +4,14 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use App\Models\Category;
 
 class CategoryController extends Controller
 {
     public function index()
     {
-        $categories = DB::table('categories')->get();
-
-        // dd($categories);
+        
+        $categories = Category::all();
         return view('category.index', ['categories' => $categories]);
     }
 
@@ -30,30 +30,33 @@ class CategoryController extends Controller
         ]);
 
         // insert data ke table categories
-        DB::table('categories')->insert([
-            'name' => $request->input('name')
-        ]);
+        $categories = new Category;
+
+        $categories->name = $request->input('name');
+
+        $categories->save();
 
         //redirect ke halaman category
         return redirect('/category');
     }
 
-    public function show($id)
+    public function show(string $id)
     {
-        // return $id;
-        $categories = DB::table('categories')->find($id);
+        // detail
+        $categories = Category::find($id);
 
-        // return $categories;
         return view('category.detail', ['categories' => $categories]);
     }
 
-    public function edit($id)
+    public function edit(string $id)
     {
-        $categories = DB::table('categories')->find($id);
+        // edit
+        $categories = Category::find($id);
+
         return view('category.edit', ['categories' => $categories]);
     }
 
-    public function update($id, Request $request)
+    public function update(Request $request, string $id)
     {
         //validasi
         $request->validate([
@@ -61,19 +64,22 @@ class CategoryController extends Controller
         ]);
         
         // update
-        $categories = DB::table('categories')
-            ->where('id', $id)
-            ->update(['name' => $request->input('name')]);
+        $categories = Category::find($id);
 
-        //redirect ke halaman category
+        $categories->name = $request->input('name');
+
+        $categories->save();
+
         return redirect('/category');
     }
 
-    public function destroy($id)
+    public function destroy(string $id)
     {
         // delete
-        DB::table('categories')->where('id', $id)->delete();
-        //redirect ke halaman category
+        $categories = Category::find($id);
+
+        $categories->delete();
+        
         return redirect('/category');
     }
 }

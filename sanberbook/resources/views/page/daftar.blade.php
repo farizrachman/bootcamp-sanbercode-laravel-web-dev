@@ -4,7 +4,7 @@
 @endsection
 
 @section('content')
-    <form action="/welcome" method="POST">
+    <form action="/home" method="POST">
         @csrf
         <h1>Buat Account Baru</h1>
         <a href="/">Kembali ke home</a>

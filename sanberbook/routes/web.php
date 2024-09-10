@@ -17,8 +17,9 @@ use App\Http\Controllers\BooksController;
 */
 
 Route::get('/', [HomeController::class, 'home']);
-Route::get('/register', [AuthController::class, 'register']);
-Route::post('/welcome', [AuthController::class, 'welcome']);
+Route::get('/dashboard', [HomeController::class, 'dashboard']);
+Route::get('/daftar', [AuthController::class, 'daftar']);
+Route::post('/home', [AuthController::class, 'home']);
 
 Route::get('/table', function(){
     return view('page.table');
@@ -29,21 +30,30 @@ Route::get('/data-tables', function(){
 });
 
 
-// CRUD Categories
-// create data
-Route::get('/category/create', [CategoryController::class, 'create']);
-Route::post('/category', [CategoryController::class, 'store']);
 
-// read data
-Route::get('/category', [CategoryController::class, 'index']);
+Route::middleware(['auth'])->group(function () {
+    // CRUD Categories
+Route::resource('/category', CategoryController::class);
+});
 
-// update data
-Route::get('/category/{id}', [CategoryController::class, 'show']);
-Route::get('/category/{id}/edit', [CategoryController::class, 'edit']);
-Route::put('/category/{id}', [CategoryController::class, 'update']);
+// // create data
+// Route::get('/category/create', [CategoryController::class, 'create']);
+// Route::post('/category', [CategoryController::class, 'store']);
 
-// // delete data
-Route::delete('/category/{id}', [CategoryController::class, 'destroy']);
+// // read data
+// Route::get('/category', [CategoryController::class, 'index']);
+
+// // update data
+// Route::get('/category/{id}', [CategoryController::class, 'show']);
+// Route::get('/category/{id}/edit', [CategoryController::class, 'edit']);
+// Route::put('/category/{id}', [CategoryController::class, 'update']);
+
+// // // delete data
+// Route::delete('/category/{id}', [CategoryController::class, 'destroy']);
+
 
 // CRUD Books
 Route::resource('/books', BooksController::class);
+Auth::routes();
+
+// Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');

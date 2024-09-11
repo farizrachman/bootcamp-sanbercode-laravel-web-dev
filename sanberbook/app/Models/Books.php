@@ -11,4 +11,9 @@ class Books extends Model
 
     protected $table = 'books';
     protected $fillable = ['title', 'summary', 'image', 'stock', 'category_id'];
+
+    public function category()
+    {
+        return $this->belongsTo(Category::class, 'category_id');
+    }
 }

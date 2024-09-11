@@ -104,6 +104,7 @@ class BooksController extends Controller
 
         $books = Books::find($id);
 
+        // untuk pengecekan, jika file image dipilih
         if ($request->has('image')) {
             if ($books->image) {
                 // hapus file lama
@@ -133,6 +134,7 @@ class BooksController extends Controller
     public function destroy(string $id)
     {
         $books = Books::find($id);
+        // mengapus file image yang berada di folder uploads
         if ($books->image) {
             File::delete('uploads/' . $books->image);
         }

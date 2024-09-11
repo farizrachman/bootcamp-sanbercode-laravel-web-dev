@@ -15,10 +15,11 @@
     <div class="row">
         @forelse ($books as $item)
             <div class="col-4">
-                <div class="card" style="width: 18rem;">
-                    <img class="card-img-top" src="{{ asset('/uploads/' . $item->image) }}" alt="{{ $item->title }}">
+                <div class="card">
+                    <img class="card-img-top" src="{{ asset('/uploads/' . $item->image) }}" width="100%" height="auto" alt="{{ $item->title }}">
                     <div class="card-body">
                         <h4 class="font-weight-bold">{{ $item->title }}</h4>
+                        <span class="badge badge-success">{{ $item->category->name }}</span>
                         <p class="card-text">
                             {{ Str::limit($item->summary, 100) }}
                         </p>
@@ -33,6 +34,7 @@
                                         @csrf
                                         @method('Delete')
                                         <input type="submit" value="Delete" name="delete" class="btn btn-danger btn-block">
+                                    </form>
                                 </div>
                             </div>
                         @endauth

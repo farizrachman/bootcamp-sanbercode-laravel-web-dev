@@ -11,4 +11,9 @@ class Category extends Model
 
     protected $table = 'categories';
     protected $fillable = ['name'];
+
+    public function listBooks()
+    {
+        return $this->hasMany(Books::class, 'category_id');
+    }
 }

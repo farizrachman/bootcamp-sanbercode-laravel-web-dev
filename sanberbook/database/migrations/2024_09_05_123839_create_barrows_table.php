@@ -11,11 +11,15 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('platform', function (Blueprint $table) {
+        Schema::create('barrows', function (Blueprint $table) {
             $table->id();
-            $table->string('name', 45);
-            $table->unsignedBigInteger('game_id');
-            $table->foreign('game_id')->references('id')->on('books');
+            $table->date('tanggal_peminjaman');
+            $table->date('tanggal_pengembalian');
+            $table->unsignedBigInteger('user_id');
+            $table->foreign('user_id')->references('id')->on('users');
+            $table->unsignedBigInteger('book_id');
+            $table->foreign('book_id')->references('id')->on('books');
+            $table->timestamps();
         });
     }
 

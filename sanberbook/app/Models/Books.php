@@ -16,4 +16,9 @@ class Books extends Model
     {
         return $this->belongsTo(Category::class, 'category_id');
     }
+
+    public function listBarrows()
+    {
+        return $this->hasMany(Barrows::class, 'book_id');
+    }
 }

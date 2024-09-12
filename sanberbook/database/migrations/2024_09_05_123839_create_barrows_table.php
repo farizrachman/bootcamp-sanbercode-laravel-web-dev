@@ -15,10 +15,10 @@ return new class extends Migration
             $table->id();
             $table->date('tanggal_peminjaman');
             $table->date('tanggal_pengembalian');
-            $table->unsignedBigInteger('user_id');
-            $table->foreign('user_id')->references('id')->on('users');
             $table->unsignedBigInteger('book_id');
             $table->foreign('book_id')->references('id')->on('books');
+            $table->unsignedBigInteger('user_id');
+            $table->foreign('user_id')->references('id')->on('users');
             $table->timestamps();
         });
     }
